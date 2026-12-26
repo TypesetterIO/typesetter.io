@@ -9,14 +9,13 @@
     "dev": "vp dev",
     "build": "vp build",
     "preview": "vp preview",
-    "check": "vp check",
-    "zizmor": "zizmor --quiet ."
+    "check": "vp check"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "postcss": "^8.5.34",
+    "postcss": "^8.5.35",
     "tailwindcss": "^4.3.3",
-    "vite-plus": "1.8.0"
+    "vite-plus": "1.11.1"
   },
   "allowScripts": {
     "fsevents": false

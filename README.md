@@ -16,7 +16,7 @@ The source for [typesetter.io](https://typesetter.io).
 
 - `make`
 - [Vite+](https://viteplus.dev) (`vp`)
-- [zizmor](https://docs.zizmor.sh), for `make lint-github` and `make ci`
+- Docker, for `make lint-github` and `make ci`, which run [zizmor](https://docs.zizmor.sh) from `.tools/compose.yaml`
 
 ## Development
 

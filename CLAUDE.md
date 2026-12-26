@@ -10,7 +10,7 @@ Run every project command through `make`. `make help` lists the targets. A comma
 make install      # vp install --frozen-lockfile
 make ci           # lint, then build
 make lint         # lint-github and lint-js, changes nothing
-make lint-github  # zizmor --quiet . on .github/workflows/ and .github/dependabot.yml
+make lint-github  # zizmor on .github/workflows/ and .github/dependabot.yml, in Docker
 make lint-js      # vp check: Oxfmt format check and Oxlint
 make lint-fix     # vp check --fix, rewrites files
 make build        # vp build, outputs dist/ (gitignored)
@@ -18,20 +18,20 @@ make build        # vp build, outputs dist/ (gitignored)
 
 Run `make ci` once, when a task is done. `make dev` and `make preview` do not return; Claude never runs them.
 
-`install` and `lint-fix` call `vp` directly. The other targets go through `vp run <script>`, so the command each one runs is in `package.json` `scripts`. `vp` and zizmor are installed on the machine, not by `make install`.
+`install` and `lint-fix` call `vp` directly. `lint-github` runs zizmor from its image, pinned in `.tools/compose.yaml`, which holds the project's tooling images. The other targets go through `vp run <script>`, so the command each one runs is in `package.json` `scripts`. `vp` and Docker are installed on the machine, not by `make install`.
 
 CI (`.github/workflows/pages.yml`) runs on every push to any branch and on manual dispatch:
 
-- `build` (`contents: read`, `pages: read`): checkout without persisted credentials, `zizmorcore/zizmor-action` (annotations, no SARIF upload), `actions/configure-pages` with `enablement: true`, `voidzero-dev/setup-vp` (installs `vp`, Node, and the locked dependencies, cached), `vp check`, `vp build`, upload of `dist/` as the Pages artifact.
+- `build` (`contents: read`, `pages: read`): checkout without persisted credentials, zizmor through the same `.tools/compose.yaml` service (findings as annotations), `actions/configure-pages` with `enablement: true`, `voidzero-dev/setup-vp` (installs `vp`, Node, and the locked dependencies, cached), `vp check`, `vp build`, upload of `dist/` as the Pages artifact.
 - `deploy` (`pages: write`, `id-token: write`, environment `github-pages`): needs `build` and runs only on `refs/heads/main`.
 
-A zizmor finding, a formatting failure, or an Oxlint warning stops the deploy. The action runs the zizmor version pinned in its own tree, with online audits, so CI can report findings that `make lint-github` (the machine's zizmor, offline) does not. Runs share the `pages` concurrency group with `cancel-in-progress: false`.
+A zizmor finding, a formatting failure, or an Oxlint warning stops the deploy. CI passes `GH_TOKEN`, which turns on zizmor's online audits, so it can report findings that an offline `make lint-github` does not. `GH_TOKEN=$(gh auth token) make lint-github` runs the same audits locally. Runs share the `pages` concurrency group with `cancel-in-progress: false`.
 
 ## Conventions
 
-- Node 24.21.0 in `.node-version`. npm is the package manager (`package-lock.json`). `vite-plus` is pinned to an exact version, 1.8.0, which bundles Vite 8, Oxlint, and Oxfmt.
+- Node 26.15.1 in `.node-version`. npm is the package manager (`package-lock.json`). `.npmrc` sets a 3-day release cooldown (`min-release-age`), no install scripts, and exact versions for added packages. `vite-plus` is pinned to an exact version, 1.11.1, which bundles Vite 8, Oxlint, and Oxfmt.
 - Oxfmt and Oxlint run on their default rules. The only setting is `lint.options.denyWarnings` in `vite.config.js`, so an Oxlint warning fails `vp check`. The check covers HTML, JS, CSS, Markdown, YAML, and JSON, so hand-written HTML must be Oxfmt-formatted: run `make lint-fix` after editing a page.
-- Actions are pinned to commit SHAs with a version comment, and permissions are set per job. `.github/dependabot.yml` updates npm and the actions weekly, one grouped PR per ecosystem, with a 7-day cooldown on version updates.
+- Actions are pinned to commit SHAs with a version comment, and permissions are set per job. `.github/dependabot.yml` updates npm, the actions, and the tooling images weekly, one grouped PR per ecosystem, with a 3-day cooldown on version updates. `default-days` there, `min-release-age` in `.npmrc`, and `days` in `.github/zizmor.yml` hold the same value.
 - Styling is Tailwind utility classes in the markup. `main.css` is only `@import "tailwindcss"`, loaded through `@tailwindcss/postcss` in `postcss.config.js`. Tailwind detects classes from the project's files with no config file.
 
 ## Structure

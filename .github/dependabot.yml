@@ -1,5 +1,5 @@
-# default-days holds back version updates only: a security update opens
-# the day its fix is released.
+# default-days mirrors min-release-age in .npmrc. It holds back version
+# updates only: a security update opens the day its fix is released.
 version: 2
 
 updates:
@@ -8,7 +8,7 @@ updates:
     schedule:
       interval: weekly
     cooldown:
-      default-days: 7
+      default-days: 3
     groups:
       npm:
         patterns:
@@ -19,8 +19,19 @@ updates:
     schedule:
       interval: weekly
     cooldown:
-      default-days: 7
+      default-days: 3
     groups:
       actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: docker-compose
+    directory: /.tools
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    groups:
+      docker-compose:
         patterns:
           - "*"

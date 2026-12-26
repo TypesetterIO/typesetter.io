@@ -43,7 +43,7 @@ lint: lint-github lint-js ## Every style check, changing no files
 
 .PHONY: lint-github
 lint-github: ## zizmor on the GitHub workflows and Dependabot config
-	vp run zizmor
+	docker compose --progress quiet -f .tools/compose.yaml run --rm zizmor --quiet .
 
 .PHONY: lint-js
 lint-js: ## Format and lint check on HTML, JS, CSS, Markdown, YAML, JSON
