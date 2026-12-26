@@ -22,11 +22,11 @@ install: ## Install the locked dependencies
 ##@ Development
 
 .PHONY: dev
-dev: ## Vite dev server (Aaron only; Claude never runs this, it does not return)
+dev: ## Vite dev server (does not return; for the developer, the agent never runs this)
 	vp run dev
 
 .PHONY: preview
-preview: ## Serve dist/ (Aaron only; Claude never runs this, it does not return)
+preview: ## Serve dist/ (does not return; for the developer, the agent never runs this)
 	vp run preview
 
 .PHONY: build
@@ -36,13 +36,13 @@ build: ## Production build in dist/
 ##@ Checks
 
 .PHONY: ci
-ci: lint build ## zizmor, format and lint check, build, in order
+ci: lint build ## Every check: lint-github, lint-js, build, in order
 
 .PHONY: lint
-lint: lint-github lint-js ## Every style check, changing no files
+lint: lint-github lint-js ## Every lint check, changing no files
 
 .PHONY: lint-github
-lint-github: ## zizmor on the GitHub workflows and Dependabot config
+lint-github: ## Audit the GitHub Actions workflows and Dependabot config
 	docker compose --progress quiet -f .tools/compose.yaml run --rm zizmor --quiet .
 
 .PHONY: lint-js

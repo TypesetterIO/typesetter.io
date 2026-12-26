@@ -1,9 +1,8 @@
 {
   "name": "typesetter.io",
   "version": "2.0.0",
-  "keywords": [],
-  "license": "ISC",
-  "author": "",
+  "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vp dev",
