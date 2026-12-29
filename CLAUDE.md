@@ -45,7 +45,7 @@ A zizmor finding, a formatting failure, or an Oxlint warning stops the deploy. C
 `docs.html` sections, in order, as `h2`: `h3` subsections. Every `h2` after the Quick Start Guide has an `id`, and the jump list (`aside`) next to the Quick Start Guide links to each one. A new `h2` section gets an entry there.
 
 - Quick Start Guide (no id)
-- `#installation` Installation: Docker
+- `#installation` Installation
 - `#basic-usage` Basic Usage: Initialization, Generation
 - `#content` Content: Cover, Markdown Content
 - `#cli` Command Line Options
@@ -60,16 +60,15 @@ Markup patterns in `docs.html`: inline code is `<code class="text-sm font-bold">
 
 `docs.html` mirrors behavior defined in the two sibling repos. A behavior change there means updating the matching section here.
 
-| `docs.html` section                                             | Source of truth                                                                                          |
-| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Installation (PHP version, extensions, Composer packages)       | `../typesetter/composer.json`, `../typesetter-cli/composer.json`                                         |
-| Installation, Docker (image, tags, platforms, `/runtime`, user) | `../typesetter-cli/Dockerfile`, `../typesetter-cli/.github/workflows/docker.yml`                         |
-| Quick Start Guide, Basic Usage, Command Line Options            | `../typesetter-cli/app/Commands/InitCommand.php`, `GenerateCommand.php`, `../typesetter-cli/stubs/`      |
-| Content (cover, file discovery and order)                       | `../typesetter/src/Typesetter.php`                                                                       |
-| Config Options (keys, defaults, errors)                         | `../typesetter/src/Config.php`, `../typesetter-cli/stubs/config.php`                                     |
-| Observers                                                       | `../typesetter/src/Contracts/Observer.php`, `../typesetter/src/Observers/`                               |
-| Chapter                                                         | `../typesetter/src/Contracts/Chapter.php`                                                                |
-| Events                                                          | `../typesetter/src/Events/`, `Typesetter::listen()`                                                      |
-| Themes, Fonts                                                   | `../typesetter/src/Typesetter.php`, `../typesetter-cli/stubs/theme.html`, the `mpdf` key in `Config.php` |
+| `docs.html` section                                       | Source of truth                                                                                          |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Installation (PHP version, extensions, Composer packages) | `../typesetter/composer.json`, `../typesetter-cli/composer.json`                                         |
+| Quick Start Guide, Basic Usage, Command Line Options      | `../typesetter-cli/app/Commands/InitCommand.php`, `GenerateCommand.php`, `../typesetter-cli/stubs/`      |
+| Content (cover, file discovery and order)                 | `../typesetter/src/Typesetter.php`                                                                       |
+| Config Options (keys, defaults, errors)                   | `../typesetter/src/Config.php`, `../typesetter-cli/stubs/config.php`                                     |
+| Observers                                                 | `../typesetter/src/Contracts/Observer.php`, `../typesetter/src/Observers/`                               |
+| Chapter                                                   | `../typesetter/src/Contracts/Chapter.php`                                                                |
+| Events                                                    | `../typesetter/src/Events/`, `Typesetter::listen()`                                                      |
+| Themes, Fonts                                             | `../typesetter/src/Typesetter.php`, `../typesetter-cli/stubs/theme.html`, the `mpdf` key in `Config.php` |
 
 `index.html` repeats the install commands and the feature list, so a change to package names or distribution channels touches it too.

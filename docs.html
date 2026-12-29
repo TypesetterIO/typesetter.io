@@ -166,29 +166,6 @@
           option to generate ebooks. However, most of the configuration and methodology also applies
           to using the code as a library.
         </p>
-        <h3 class="font-bold">Docker</h3>
-        <p>
-          You can also run the command line tool from its Docker image. From your book directory,
-          run:
-        </p>
-        <p>
-          <code class="text-sm font-bold"
-            >docker run --rm -v "$PWD":/runtime ghcr.io/typesetterio/typesetter-cli generate</code
-          >
-        </p>
-        <p>
-          Your book directory is mounted at <code class="text-sm font-bold">/runtime</code>. The
-          container runs as uid 1000. On Linux, if your user has a different uid, add
-          <code class="text-sm font-bold">--user "$(id -u):$(id -g)"</code> so the written files are
-          yours.
-        </p>
-        <p>
-          Images exist for <code class="text-sm font-bold">linux/amd64</code> and
-          <code class="text-sm font-bold">linux/arm64</code>, tagged
-          <code class="text-sm font-bold">&lt;version&gt;</code>,
-          <code class="text-sm font-bold">&lt;major&gt;.&lt;minor&gt;</code>, and
-          <code class="text-sm font-bold">latest</code>.
-        </p>
       </section>
 
       <div class="text-center">✰</div>
